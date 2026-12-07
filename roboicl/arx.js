@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 
-const baseURL = new URL('https://gcore.jsdelivr.net/gh/NicoXDav/agp-trajectory-replay@7745e6460ea8f91ad82898d35724111549ca1df1/assets/arx-x5/');
+const baseURL = new URL('../assets/arx-x5/', import.meta.url);
 const names=['base_link',...Array.from({length:8},(_,i)=>'link'+(i+1))];
 const loader=new STLLoader();
 const [motion, precisionMotion, geometries] = await Promise.all([

@@ -62,3 +62,23 @@ detailButton.addEventListener('click', () => {
   const enabled = document.querySelector('.observation-pair').toggleAttribute('data-detail');
   detailButton.setAttribute('aria-pressed', String(enabled));
 });
+
+// Reveal a cited paper (or supplementary analysis) before navigating to its anchor.
+function revealAnchor(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  for (let parent = target; parent; parent = parent.parentElement) {
+    if (parent.tagName === 'DETAILS') parent.open = true;
+  }
+  return target;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) revealAnchor(link.hash);
+});
+function revealHash() {
+  const target = revealAnchor(location.hash);
+  if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+}
+addEventListener('hashchange', revealHash);
+if (location.hash) revealHash();

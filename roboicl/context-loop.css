@@ -4,7 +4,7 @@
 .article-head .mxi-title{font-family:var(--article-serif);font-weight:460;letter-spacing:-.052em;line-height:1.08;text-wrap:balance}
 .article-head .mxi-emphasis{font-weight:615;letter-spacing:inherit}
 main>.opening-overview{max-width:1180px;width:min(1180px,calc(100% - 88px));padding:70px 0 30px;font-family:var(--article-serif)}
-.opening-overview p{max-width:none;margin:0 0 1.3em;color:color-mix(in srgb,var(--text) 89%,var(--muted));font-size:clamp(20px,1.65vw,25px);font-weight:400;line-height:1.65;letter-spacing:-.014em;text-wrap:pretty}
+.opening-overview p{max-width:none;margin:0 0 1.3em;color:color-mix(in srgb,var(--text) 89%,var(--muted));font-size:var(--type-body);font-weight:400;line-height:1.65;letter-spacing:-.014em;text-wrap:pretty}
 .opening-overview p:last-child{margin-bottom:0}
 .opening-overview .overview-lead strong{display:block;margin-bottom:.65em;font:italic 400 clamp(31px,3vw,45px)/1.22 var(--article-serif);letter-spacing:-.035em;text-wrap:balance}
 .opening-overview strong{font-weight:600}
@@ -129,16 +129,17 @@ main>.context-loop{width:calc(100% - 28px)}main>.opening-overview{width:calc(100
 
 /* Three input designs, explored within the existing control loop. */
 @media(min-width:701px){.lab-context{padding-top:12px;gap:15px}.lab-reference{padding-bottom:15px}.lab-stage{align-self:center;height:clamp(450px,32vw,570px);min-height:0}}
-.context-loop[data-focus="geometry"] .lab-photo-packet{width:128px}
-.context-loop[data-focus="geometry"] .lab-context-packet{width:86px}
+.context-loop[data-focus~="geometry"] .lab-photo-packet{width:128px}
+.context-loop[data-focus~="geometry"] .lab-context-packet{width:86px}
 .lab-focus-header{padding:23px 40px 16px;border-bottom:1px solid #385465;display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:center}
 .lab-focus-header h2{font:450 clamp(28px,2.4vw,38px)/1.15 var(--article-serif);letter-spacing:-.035em;margin:0;color:#eef5f7}
 .lab-focus-controls{display:flex;gap:6px;flex-wrap:wrap}
 .lab-focus-controls button{padding:10px 15px;font-size:14px}
 .lab-focus-header>p{grid-column:1/-1;margin:0;color:#a8c0ce;line-height:1.5;font-size:15px;max-width:920px;min-height:1.5em}
 .lab-allocation{margin:12px 0 14px;padding:8px 0;border-block:1px solid #86a8c32e;transition:opacity .25s}
-.lab-allocation>div{display:grid;grid-template-columns:55px 1fr 49px;align-items:center;gap:9px;margin:5px 0;font-size:11px;color:#a8bed1}
-.lab-allocation>div:nth-child(2){color:#e5f1fa}
+.lab-allocation>div{display:grid;grid-template-columns:82px minmax(0,1fr) 49px;align-items:center;gap:9px;margin:5px 0;font-size:11px;color:#a8bed1}
+.lab-allocation>div:first-child{color:#e5f1fa}
+.lab-allocation>div:nth-child(2) .allocation-cells{opacity:.6}
 .lab-allocation b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
 .allocation-cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:10px}
 .allocation-cells i{border-radius:1px;background:#9ac8f2}
@@ -152,17 +153,20 @@ main>.context-loop{width:calc(100% - 28px)}main>.opening-overview{width:calc(100
 .lab-bound-tags span{font-size:10px;line-height:1.3;color:#b8e7d9;border:1px solid #72b5a280;border-radius:3px;padding:3px 5px;background:#1c3738}
 .lab-bound-tags span:first-child{color:#d1e5f7;background:#21394a;border-color:#8ab9df80}
 .lab-packet-geometry{display:none;text-align:center;margin-top:3px;font-size:8px;line-height:1.3;color:#b7e7d5}
-.context-loop[data-focus="geometry"] .lab-bound-tags{visibility:visible}
-.context-loop[data-focus="geometry"] .lab-packet-geometry{display:block}
-.context-loop[data-focus="allocation"] .lab-allocation{border-color:#9ac8f280}
-.context-loop:not([data-focus="allocation"]) .lab-allocation{opacity:.55}
-.context-loop[data-focus="geometry"] :is(.lab-example canvas,.lab-latest-pair canvas,.lab-anchor-wrap canvas){border-color:#8bd1ba;box-shadow:0 0 12px #9adfbd21}
-.context-loop[data-focus="guides"] .lab-stage .lab-wrist{width:44%;right:3%;border-color:#9dddc7;box-shadow:0 0 22px #94e8cb25}
-.context-loop[data-focus="guides"] .lab-stage .lab-ref-wrist{right:50%}
-.context-loop[data-focus="guides"] .lab-stage .lab-wrist span{font-size:11px}
-.context-loop[data-focus="allocation"] :is([data-flow="feedback"],[data-flow="observation"]){opacity:.42}
-.context-loop[data-focus="geometry"] [data-flow="action"]{opacity:.25}
-.context-loop[data-focus="guides"] [data-flow="feedback"]{opacity:.42}
+.context-loop[data-focus~="geometry"] .lab-bound-tags{visibility:visible}
+.context-loop[data-focus~="geometry"] .lab-packet-geometry{display:block}
+.context-loop[data-focus~="allocation"] .lab-allocation{border-color:#9ac8f280}
+.context-loop:not([data-focus~="allocation"]) .lab-allocation{opacity:.55}
+.context-loop[data-focus~="geometry"] :is(.lab-example canvas,.lab-latest-pair canvas,.lab-anchor-wrap canvas){border-color:#8bd1ba;box-shadow:0 0 12px #9adfbd21}
+.context-loop[data-focus~="guides"] .lab-stage .lab-wrist{width:44%;right:3%;border-color:#9dddc7;box-shadow:0 0 22px #94e8cb25}
+.context-loop[data-focus~="guides"] .lab-stage .lab-ref-wrist{right:50%}
+.context-loop[data-focus~="guides"] .lab-stage .lab-wrist span{font-size:11px}
 @media(max-width:1100px){.lab-focus-header{padding:22px 25px 15px;grid-template-columns:1fr}.lab-focus-header>p{min-height:0}.lab-focus-controls button{font-size:13px}}
-@media(max-width:700px){.lab-focus-header{padding:22px 22px 17px;gap:15px}.lab-focus-header h2{font-size:29px}.lab-focus-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lab-focus-controls button{padding:9px 5px;font-size:12px;line-height:1.35}.lab-focus-header>p{font-size:14px}.lab-bound-tags span{font-size:9px}.context-loop[data-focus="guides"] .lab-stage .lab-wrist span{font-size:9px}}
+@media(max-width:700px){.lab-focus-header{padding:22px 22px 17px;gap:15px}.lab-focus-header h2{font-size:29px}.lab-focus-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lab-focus-controls button{padding:9px 5px;font-size:12px;line-height:1.35}.lab-focus-header>p{font-size:14px}.lab-bound-tags span{font-size:9px}.context-loop[data-focus~="guides"] .lab-stage .lab-wrist span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.lab-allocation{transition:none}}
+
+/* The model is a geometric node in the context flow, not a mascot. */
+.grasp-lab,.lab-stage,.lab-model-core,.lab-model-core:before{border-radius:6px}
+.lab-model-core{background:#162c3b;box-shadow:inset 0 1px 0 #e4f6fc22}
+.lab-model-icon{width:34px;height:38px;color:#94bff1;filter:none}
+.lab-model-context{margin-top:20px;padding-top:10px;border-top:1px solid #7798a94a;font:400 11px/1.4 ui-monospace,monospace;color:#a9c2d3}

@@ -172,3 +172,78 @@
 [data-scene=grasp] .is-aligned .target-bracket{opacity:.5!important}
 @keyframes reticle-acquire{0%{opacity:.9;transform:translate(-50%,-50%) scale(.65)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
 @media(prefers-reduced-motion:reduce){.is-aligned .reticle-pulse{animation:none}}
+
+/* Three studies, three views: optical alignment, ray geometry, motion preview. */
+.scene-figure{border-radius:6px;border-color:var(--line)}
+.scene-heading,.scene-figure>figcaption{background:var(--panel);color:var(--muted);border-color:var(--line)}
+.prose .scene-heading h4,.scene-figure>figcaption>span{color:var(--text)}
+.scene-kicker{color:var(--muted)}
+.scene-heading .scene-controls button{background:var(--solid);border-color:var(--line);color:var(--text)}
+.scene-heading .scene-controls button:hover{border-color:var(--accent)}
+.tri-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(275px,3fr);background:var(--panel)}
+[data-scene=tri] .scene-stage{height:660px;min-height:0}
+[data-scene=tri] .scene-stage>canvas{position:absolute;inset:0}
+.tri-telemetry{padding:22px;min-width:0;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line);color:var(--text);background:var(--panel)}
+[data-scene=tri] .tri-telemetry .rgb-inputs{position:static;width:auto;display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+[data-scene=tri] .tri-telemetry .rgb-inputs>span{display:block}
+.tri-telemetry .rgb-inputs strong{color:var(--teal);border-color:var(--teal)}
+[data-scene=tri] .tri-telemetry .head-frame{position:relative;inset:auto;width:100%;aspect-ratio:1.6;border-radius:4px;border-color:var(--line);box-shadow:none;overflow:hidden;flex-shrink:0}
+.head-frame canvas{display:block;width:100%;height:100%}
+.prose .tri-telemetry .ray-caption{font:400 12px/1.4 var(--article-sans);margin:-5px 0 0;color:var(--muted)}
+.tri-telemetry .ray-control{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px 0;background:none;border:0;border-block:1px solid var(--line);border-radius:0;font:500 13px/1.3 var(--article-sans);color:var(--text)}
+.tri-telemetry .ray-control input{width:100%;accent-color:var(--orange);cursor:ew-resize}
+[data-scene=tri] .tri-telemetry .depth-card{position:static;inset:auto;width:auto;padding:0;background:none;border:0;pointer-events:auto}
+[data-scene=tri] .tri-telemetry .depth-number{font:500 36px/1.2 var(--article-sans);font-variant-numeric:tabular-nums;color:var(--text);margin:7px 0}
+[data-scene=tri] .tri-telemetry .depth-card>span,.tri-telemetry .depth-number small{color:var(--muted)}
+[data-scene=tri] .tri-telemetry .depth-card>strong{color:var(--text);font:600 16px/1.3 var(--article-sans)}
+.prose [data-scene=tri] .tri-telemetry .depth-card p{color:var(--muted);font:400 13px/1.5 var(--article-sans);margin:8px 0}
+[data-scene=tri] .tri-telemetry .spread-readout{font:400 13px/1.4 var(--article-sans);color:var(--orange)}
+.tri-telemetry .depth-track{background:var(--line)}
+.tri-telemetry .camera-legend{display:flex;font-family:var(--article-sans);gap:12px;margin-top:12px}
+.tri-telemetry .camera-legend span{font-size:11px}
+[data-scene=tri] .tri-telemetry .scene-story{position:static;width:auto;background:none;border-radius:0;border-top:1px solid var(--line);padding:14px 0 0;margin-top:auto;pointer-events:auto}
+[data-scene=tri] .tri-telemetry .scene-story>span{display:block;font-size:11px;color:var(--accent)}
+[data-scene=tri] .tri-telemetry .scene-story strong{font:500 19px/1.25 var(--article-serif);color:var(--text);text-shadow:none}
+.prose [data-scene=tri] .tri-telemetry .scene-story p{display:block;font:400 12px/1.5 var(--article-sans);color:var(--muted);max-width:none;margin:8px 0 0}
+html[data-theme=light] .tri-telemetry .camera-legend span{color:var(--text)}
+[data-scene=grasp] .scene-stage:after{content:'';position:absolute;inset:14px;pointer-events:none;border:1px solid #b7cbd84a;background:linear-gradient(#c1d4e1,#c1d4e1) left top/24px 2px no-repeat,linear-gradient(#c1d4e1,#c1d4e1) right top/24px 2px no-repeat,linear-gradient(#c1d4e1,#c1d4e1) left bottom/24px 2px no-repeat,linear-gradient(#c1d4e1,#c1d4e1) right bottom/24px 2px no-repeat;z-index:2}
+[data-scene=grasp] .reticle{color:#ff777c;filter:none;width:46px;height:46px}
+[data-scene=grasp] .reticle:before,[data-scene=grasp] .reticle:after{height:2px;top:22px;width:18px;box-shadow:none}
+[data-scene=grasp] .reticle i:before,[data-scene=grasp] .reticle i:after{width:2px;left:22px;height:18px}
+[data-scene=grasp] .reticle b{left:21px;top:21px}
+[data-scene=grasp] .pad-edge{background:#79d2bd;box-shadow:none}
+[data-scene=grasp] .guide-key span:first-child{color:#ff9295}
+[data-scene=grasp] .guide-key span:nth-child(3){color:#79d2bd}
+[data-scene=grasp] .scene-story,[data-scene=grasp] .precision-metrics{border-radius:4px}
+[data-scene=grasp] .precision-metrics strong{font-family:var(--article-sans);font-variant-numeric:lining-nums tabular-nums}
+.motion-scrubber{padding:22px 28px 14px;background:var(--panel);border-top:1px solid var(--line);color:var(--text)}
+.scrubber-heading{display:flex;justify-content:space-between;align-items:center;font:500 14px/1.4 var(--article-sans);margin-bottom:14px}
+.scrubber-heading output{font:400 13px/1.3 ui-monospace,monospace;color:var(--muted)}
+.motion-scrubber input{appearance:none;-webkit-appearance:none;width:100%;height:20px;margin:0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat;cursor:ew-resize;display:block;accent-color:var(--accent)}
+.motion-scrubber input::-webkit-slider-thumb{appearance:none;width:4px;height:22px;background:var(--accent);border:0;border-radius:1px}
+.motion-scrubber input::-moz-range-thumb{width:4px;height:22px;background:var(--accent);border:0;border-radius:1px}
+.motion-scrubber input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.motion-scrubber .scene-timeline{border:0;background:none;gap:6px;margin-top:10px}
+.motion-scrubber .scene-timeline button{border:0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;padding:10px 2px;color:var(--muted);background:none;font:400 12px/1.3 var(--article-sans)}
+.motion-scrubber .scene-timeline button.is-active{border-color:var(--accent);color:var(--accent);background:none}
+.motion-scrubber .scene-timeline button span{color:inherit;font-size:10px}
+[data-scene=planning] .scene-progress{display:none}
+@media(max-width:1000px){.tri-telemetry{padding:18px}.tri-layout{grid-template-columns:minmax(0,1fr) 275px}}
+@media(max-width:750px){.tri-layout{grid-template-columns:1fr}[data-scene=tri] .scene-stage{height:420px;min-height:420px}.tri-telemetry{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.tri-telemetry .rgb-inputs,.tri-telemetry .ray-caption,.tri-telemetry .ray-control{grid-column:1/-1}[data-scene=tri] .tri-telemetry .head-frame{grid-column:1/-1;max-width:380px;justify-self:center}[data-scene=tri] .tri-telemetry .depth-card{grid-column:1/-1}[data-scene=tri] .tri-telemetry .scene-story{grid-column:1/-1;margin-top:0}.motion-scrubber{padding:18px 16px 10px}.motion-scrubber .scene-timeline button{font-size:11px}.scrubber-heading{font-size:13px}.scrubber-heading output{font-size:11px}}
+
+/* Keep the complete desktop instrument, including controls and caption, in view. */
+@media(min-width:1440px){
+ [data-scene=grasp] .scene-stage,[data-scene=planning] .scene-stage{height:clamp(480px,58svh,600px);min-height:0}
+ .tri-layout{height:clamp(600px,62svh,650px)}
+ [data-scene=tri] .scene-stage{height:100%;min-height:0}
+ .tri-telemetry{padding:16px 20px;gap:10px;min-height:0}
+ [data-scene=tri] .tri-telemetry .head-frame{width:min(100%,clamp(184px,22svh,256px));align-self:center}
+ .tri-telemetry .ray-control{padding:9px 0;gap:6px}
+ [data-scene=tri] .tri-telemetry .depth-number{font-size:32px;margin:5px 0}
+ .prose [data-scene=tri] .tri-telemetry .depth-card p{margin:6px 0;line-height:1.4}
+ .tri-telemetry .camera-legend{margin-top:8px}
+ [data-scene=tri] .tri-telemetry .scene-story{padding-top:10px}
+ .scene-heading{padding:20px 24px}
+ .scene-figure>figcaption{padding:18px 24px}
+ .motion-scrubber{padding:16px 24px 10px}
+}
