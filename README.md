@@ -1,6 +1,6 @@
 # MXI-RoboICL
 
-Project website and method film for MXI-RoboICL. The paper reports a four-category mean of 75.93 on 34 RoboDojo tasks with 591 scored layouts, and a five-category mean of 75.37 including Open.
+Project website and method film for MXI-RoboICL. The paper reports a four-category mean of 75.93 on 34 RoboDojo tasks with 597 scored layouts, and a five-category mean of 75.37 including Open.
 
 [Project website](https://mxiteam.github.io/roboicl/) · [Code](https://github.com/MXITeam/MXI-RoboICL)
 
